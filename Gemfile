@@ -86,22 +86,22 @@ gem 'rails', '~> 8.1.4'
 gem 'pg', '~> 1.7.0'
 
 # New gem releases aren't being done. master is newer and supports Rails > 3.0
-gem 'addressable', '~> 2.9.2'
+gem 'addressable', '~> 2.10.0'
 gem 'acts_as_versioned', mysociety: 'acts_as_versioned', ref: '13e928b'
 gem 'active_model_otp'
 gem 'activejob-unique', '~> 0.5.1'
 gem 'bcrypt', '~> 3.1.22'
-gem 'bootsnap', '~> 1.26.1', require: false
+gem 'bootsnap', '~> 1.26.2', require: false
 gem 'cancancan', '~> 3.7.1'
 gem 'charlock_holmes', '~> 0.7.9'
 gem 'compare-xml', '~> 1.0'
-gem 'dalli', '~> 5.3.4'
+gem 'dalli', '~> 5.4.0'
 gem 'exception_notification', '~> 5.0.1'
 gem 'fancybox-rails', '~> 0.3.0'
 gem 'friendly_id', '~> 5.7.0'
 gem 'gnuplot', '~> 2.6.0'
 gem 'htmlentities', '~> 4.4.2'
-gem 'icalendar', '~> 2.13.0'
+gem 'icalendar', '~> 2.14.0'
 gem 'image_processing', '~> 2.2'
 gem 'mini_magick', '~> 5.4'
 gem 'jquery-rails', '~> 4.6.1'
@@ -114,7 +114,7 @@ gem 'maxmind-db', '~> 1.5.0'
 gem 'marcel', '~> 1.2'
 gem 'nokogiri', '~> 1.19.4'
 gem 'open4', '~> 1.3.0'
-gem 'puma', '~> 8.1.2'
+gem 'puma', '~> 8.1.3'
 gem 'rack', '~> 2.2.26'
 gem 'rack-utf8_sanitizer', '~> 1.11.1'
 gem 'recaptcha', '~> 5.21.2', require: 'recaptcha/rails'
@@ -156,8 +156,8 @@ gem 'gender_detector', '~> 2.1.0'
 # Gems related to internationalisation
 gem 'i18n', '~> 1.15.2'
 gem 'rails-i18n', '~> 8.1.0'
-gem 'gettext_i18n_rails', '~> 2.2.0'
-  gem 'fast_gettext', '~> 4.2.0'
+gem 'gettext_i18n_rails', '~> 2.3.0'
+  gem 'fast_gettext', '~> 4.3.0'
 gem 'gettext', '~> 3.5.2'
 gem 'globalize', '~> 7.1.3'
 gem 'locale', '~> 2.1.5'
@@ -192,7 +192,7 @@ gem "ollama-ai", "~> 1.3.0"
 
 group :test do
   gem 'fivemat', '~> 1.3.7'
-  gem 'webmock', '~> 3.35.0'
+  gem 'webmock', '~> 3.42.0'
   gem 'simplecov', '~> 1.3.2'
   gem 'simplecov-lcov', '~> 0.9.0'
   gem 'capybara', '~> 3.40.0'
@@ -212,7 +212,7 @@ group :development do
   gem 'annotaterb', '~> 4.26.0'
   gem 'launchy', '< 3.2.0'
   gem 'web-console', '>= 3.3.0'
-  gem 'rubocop', '~> 1.92.3', require: false
+  gem 'rubocop', '~> 1.93.0', require: false
   gem 'rubocop-performance', require: false
   gem 'rubocop-rails', require: false
 end
