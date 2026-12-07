@@ -95,7 +95,7 @@ gem 'bootsnap', '~> 1.26.2', require: false
 gem 'cancancan', '~> 3.7.1'
 gem 'charlock_holmes', '~> 0.7.9'
 gem 'compare-xml', '~> 1.0'
-gem 'dalli', '~> 5.4.0'
+gem 'dalli', '~> 5.5.0'
 gem 'exception_notification', '~> 5.0.1'
 gem 'fancybox-rails', '~> 0.3.0'
 gem 'friendly_id', '~> 5.7.0'
@@ -114,22 +114,20 @@ gem 'maxmind-db', '~> 1.5.0'
 gem 'marcel', '~> 1.2'
 gem 'nokogiri', '~> 1.19.4'
 gem 'open4', '~> 1.3.0'
-gem 'puma', '~> 8.1.3'
-gem 'rack', '~> 2.2.26'
+gem 'puma', '~> 8.1.4'
+gem 'rack', '~> 3.2.7'
 gem 'rack-utf8_sanitizer', '~> 1.11.1'
 gem 'recaptcha', '~> 5.21.2', require: 'recaptcha/rails'
 gem 'matrix', '~> 0.4.3'
 gem 'net-protocol', '~> 0.1.3'
 gem 'redcarpet', '~> 3.6.1'
-gem 'redis', '~> 4.8.1'
 gem 'rolify', '~> 6.0.1'
 gem 'rqrcode', '~> 3.2.0'
 gem 'ruby-msg', '~> 1.5.0', mysociety: 'ruby-msg', branch: 'ascii-encoding'
-gem 'rubyzip', '~> 3.7.0'
+gem 'rubyzip', '~> 3.7.1'
 gem 'ruby-progressbar', '~> 1.13'
 gem 'secure_headers', '~> 7.3.0'
-gem 'sidekiq', '~> 6.5.12'
-gem 'sidekiq-limit_fetch', '~> 4.4.1'
+gem 'sidekiq', '~> 8.1.8'
 gem 'strip_attributes', mysociety: 'strip_attributes', branch: 'globalize3-rails8'
 gem 'stripe', '~> 13.5.2'
 gem 'syslog_protocol', '~> 0.9.0'
@@ -155,9 +153,9 @@ gem 'gender_detector', '~> 2.1.0'
 
 # Gems related to internationalisation
 gem 'i18n', '~> 1.15.2'
-gem 'rails-i18n', '~> 8.1.0'
-gem 'gettext_i18n_rails', '~> 2.3.0'
-  gem 'fast_gettext', '~> 4.3.0'
+gem 'rails-i18n', '~> 8.1.1'
+gem 'gettext_i18n_rails', '~> 2.4.0'
+  gem 'fast_gettext', '~> 4.4.0'
 gem 'gettext', '~> 3.5.2'
 gem 'globalize', '~> 7.1.3'
 gem 'locale', '~> 2.1.5'
@@ -169,9 +167,9 @@ gem 'money', '~> 7.1.1'
 gem 'mime-types', '< 4.0.0', require: false
 
 # Assets
-gem 'bootstrap-sass', '~> 2.3.2.2'
-gem 'sass-rails', '~> 5.0.8'
-gem 'sprockets', '~> 3.7.5'
+gem 'bootstrap-sass', '~> 2.3.2.2', require: 'bootstrap-sass/engine'
+gem 'dartsass-sprockets', '~> 3.2.1'
+gem 'sprockets', '~> 4.4.1'
 # Modern Assets
 gem 'importmap-rails', '~> 2.2.3'
 gem 'stimulus-rails', '~> 1.3.4'
@@ -182,7 +180,7 @@ gem 'alaveteli_features', path: 'gems/alaveteli_features'
 
 # Storage backends
 gem 'aws-sdk-s3', require: false
-gem 'google-cloud-storage', '~> 1.62', require: false
+gem 'google-cloud-storage', '~> 1.63', require: false
 
 # Storage content analyzers
 gem 'excel_analyzer', path: 'gems/excel_analyzer', require: false
@@ -192,7 +190,7 @@ gem "ollama-ai", "~> 1.3.0"
 
 group :test do
   gem 'fivemat', '~> 1.3.7'
-  gem 'webmock', '~> 3.42.0'
+  gem 'webmock', '~> 4.1.0'
   gem 'simplecov', '~> 1.3.2'
   gem 'simplecov-lcov', '~> 0.9.0'
   gem 'capybara', '~> 3.40.0'
