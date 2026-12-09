@@ -2,6 +2,12 @@
 
 ## Highlighted Features
 
+* Publish an XML sitemap, so search engines can index the requests and
+  authorities they cannot reach by following links (Ben Fairless)
+* Fix "Revert back to admin" after "Log in as" (Laurent Savaete, Graeme
+  Porteous)
+* Make flash messages render only plain text or partials (Graeme Porteous)
+* Prevent insecure short or public secret key base values (Graeme Porteous)
 * Wrap various request or message modifying methods in database transactions
   (Laurent Savaete)
 * Add support for Ruby 4.0 (Graeme Porteous)
@@ -128,6 +134,19 @@
 
 ## Upgrade Notes
 
+* _Required:_ Install the new `sitemap:generate` cron job from
+  `config/crontab-example`. The sitemap is built offline and served from the
+  `cache/` directory, so without the cron job `/sitemap.xml` will not exist.
+  Set `Sitemap.enabled = false` in your theme if you would rather your site
+  was not indexed.
+* _Required:_ The emergency admin user is removed, with the
+  `ADMIN_USERNAME`, `ADMIN_PASSWORD` and `DISABLE_EMERGENCY_USER` settings.
+  The `SKIP_ADMIN_AUTH` setting is removed too. Admins must now sign in with
+  their own account. Please remove these settings from `config/general.yml`.
+
+  To make an admin, run this in `bin/rails console`:
+
+      User.find_by(email: 'admin@example.com').add_role(:admin)
 * _Required:_ Sidekiq 8 needs Redis 7.0 or newer, and it drops the queue
   limits `sidekiq-limit_fetch` used to apply. Replace the `:limits:` block in
   `config/sidekiq.yml` with a capsule, see: `config/sidekiq.yml-example`.
@@ -159,13 +178,22 @@
   The task changes `config/credentials.yml.enc`, so back it up again with
   `config/master.key` after you run it.
 
-* _Note:_ `SECRET_KEY_BASE` in `config/general.yml` is deprecated and will be
+* _Required:_ We've added a check to ensure the `SECRET_KEY_BASE` is secure.
+  Alaveteli won't start if it is shorter than 64 characters, or is a value from
+  the source code or the documentation. Please check the value in the
+  credentials (`bin/rails credentials:edit`), in `SECRET_KEY_BASE` in the
+  environment, and in `config/general.yml`.
+
+  To make a new secret, run `bin/rails secret`.
+
+  Setting `SECRET_KEY_BASE` in `config/general.yml` is deprecated and will be
   removed in a future release. The secret is now read from the encrypted
   credentials (`config/credentials.yml.enc`).
 
   When running `bin/rails config_files:set_credentials` (see above) it copies
   your existing `config/general.yml` value into the credentials, so sessions and
-  signed/encrypted cookies keep working.
+  signed/encrypted cookies keep working. If that value is short or public, it
+  makes a new secret instead.
 
 * _Required:_ Please update your `config/storage.yml` file to include a
   production configuration for `inbound_emails`. See

@@ -122,11 +122,17 @@ module ApplicationHelper
     File.exist?(file_path)
   end
 
-  # Note that if the admin interface is proxied via another server, we can't
-  # rely on a session being shared between the front end and admin interface,
-  # so need to check the status of the user.
   def is_admin?
-    !session[:using_admin].nil? || (!@user.nil? && @user.is_admin?)
+    Rails.deprecator.warn(
+      'is_admin? is deprecated. Use admin_session.valid? instead.'
+    )
+    admin_session.valid?
+  end
+
+  def admin_navbar?
+    return true if admin_session.valid?
+
+    session[:user_circumstance] == 'login_as' && current_user.present?
   end
 
   def cache_if_caching_fragments(key, *args)
@@ -140,9 +146,26 @@ module ApplicationHelper
     render inline: capture(&block), layout: "layouts/#{layout}"
   end
 
+  # Flashes come from the session cookie, so render only plain text or a
+  # partial from the view paths. Other render options, such as inline, compile
+  # ERB.
   def render_flash(message)
-    message = { plain: message } if message.is_a?(String)
-    render message.deep_symbolize_keys
+    return render(plain: message) if message.is_a?(String)
+    return unless message.is_a?(Hash)
+
+    message = message.deep_symbolize_keys
+    partial = message[:partial]
+    locals = message.fetch(:locals, {})
+    return unless partial_exists?(partial) && locals.is_a?(Hash)
+
+    render partial: partial, locals: locals
+  end
+
+  def partial_exists?(partial)
+    return false unless partial.is_a?(String)
+
+    prefixes = partial.include?('/') ? [] : lookup_context.prefixes
+    lookup_context.exists?(partial, prefixes, true)
   end
 
   # We only want to cache request lists that have a reasonable chance of not
