@@ -2,6 +2,14 @@
 
 ## Highlighted Features
 
+* Fix missing or old photos after changing profile photos (Graeme Porteous)
+* Fix Jcrop init race so the initial selection appears on the profile photo
+  crop page (Charlie Tonneslan)
+* Fix email change confirmation which wasn't bound to confirmed target address
+* Remove change password pretoken (Gareth Rees, Graeme Porteous)
+* Fix user emails sent in the wrong locale (Graeme Porteous)
+* Fix timeout on raw emails that landed in holding pen (Laurent Savaete, Graeme
+  Porteous)
 * Publish an XML sitemap, so search engines can index the requests and
   authorities they cannot reach by following links (Ben Fairless)
 * Fix "Revert back to admin" after "Log in as" (Laurent Savaete, Graeme

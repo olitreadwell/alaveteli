@@ -83,7 +83,7 @@ git_source(:mysociety) { |repo| "https://github.com/mysociety/#{repo}.git" }
 
 gem 'rails', '~> 8.1.4'
 
-gem 'pg', '~> 1.7.0'
+gem 'pg', '~> 1.7.1'
 
 # New gem releases aren't being done. master is newer and supports Rails > 3.0
 gem 'addressable', '~> 2.10.0'
@@ -102,19 +102,19 @@ gem 'friendly_id', '~> 5.7.0'
 gem 'gnuplot', '~> 2.6.0'
 gem 'htmlentities', '~> 4.4.2'
 gem 'icalendar', '~> 2.14.0'
-gem 'image_processing', '~> 2.2'
+gem 'image_processing', '~> 2.3'
 gem 'mini_magick', '~> 5.4'
 gem 'jquery-rails', '~> 4.6.1'
 gem 'jquery-ui-rails', '~> 6.0.0'
 gem 'json', '~> 2.21.2'
-gem 'holidays', '~> 11.8.0'
+gem 'holidays', '~> 11.9.1'
 gem 'iso_country_codes', '~> 0.7.8'
 gem 'mail', '~> 2.8.1'
 gem 'maxmind-db', '~> 1.5.0'
 gem 'marcel', '~> 1.2'
 gem 'nokogiri', '~> 1.19.4'
 gem 'open4', '~> 1.3.0'
-gem 'puma', '~> 8.1.4'
+gem 'puma', '~> 8.2.0'
 gem 'rack', '~> 3.2.7'
 gem 'rack-utf8_sanitizer', '~> 1.11.1'
 gem 'recaptcha', '~> 5.21.2', require: 'recaptcha/rails'
@@ -143,18 +143,18 @@ gem 'zip_tricks', '~> 5.6.0'
 # they are required by other Gem dependencies
 gem 'benchmark', '~> 0.5.0'
 gem 'csv', '~> 3.3.7'
-gem 'drb', '~> 2.2.3'
+gem 'drb', '~> 2.3.0'
 gem 'ostruct', '~> 0.6.3'
 gem 'pstore', '~> 0.3.0'
 gem 'rdoc', '~> 8.1.0'
-gem 'uri', '~> 1.1.2'
+gem 'uri', '~> 1.1.3'
 
 # Gems only used by the research export task
 gem 'gender_detector', '~> 2.1.0'
 
 # Gems related to internationalisation
 gem 'i18n', '~> 1.15.2'
-gem 'rails-i18n', '~> 8.1.1'
+gem 'rails-i18n', '~> 8.1.2'
 gem 'gettext_i18n_rails', '~> 2.4.0'
   gem 'fast_gettext', '~> 4.4.0'
 gem 'gettext', '~> 3.5.2'
@@ -191,7 +191,7 @@ gem "ollama-ai", "~> 1.3.0"
 
 group :test do
   gem 'fivemat', '~> 1.3.7'
-  gem 'webmock', '~> 4.1.0'
+  gem 'webmock', '~> 5.0.0'
   gem 'simplecov', '~> 1.3.2'
   gem 'simplecov-lcov', '~> 0.9.0'
   gem 'capybara', '~> 3.40.0'
